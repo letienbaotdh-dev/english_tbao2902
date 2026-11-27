@@ -1,0 +1,319 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: 'Be Vietnam Pro', 'Geist Variable', sans-serif;
+  --font-sans: 'Be Vietnam Pro', 'Geist Variable', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.85);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.85);
+}
+
+/* ==========================================================================
+   WARM OBSIDIAN & CHAMPAGNE LIQUID GLASS (Default — Trầm Ấm, Sang Trọng)
+   ========================================================================== */
+:root {
+  --radius: 1rem;
+  --background: #12100e;
+  --foreground: #f2ebe1;
+  --card: rgba(29, 25, 21, 0.62);
+  --card-foreground: #f2ebe1;
+  --popover: rgba(26, 22, 18, 0.92);
+  --popover-foreground: #f2ebe1;
+  --primary: #d4a66a;
+  --primary-foreground: #18130e;
+  --secondary: rgba(255, 241, 220, 0.08);
+  --secondary-foreground: #e8dfd2;
+  --muted: rgba(255, 241, 220, 0.06);
+  --muted-foreground: #a5998a;
+  --accent: rgba(212, 166, 106, 0.16);
+  --accent-foreground: #f5e6cf;
+  --destructive: #d4746b;
+  --border: rgba(255, 241, 220, 0.12);
+  --input: rgba(255, 241, 220, 0.14);
+  --ring: rgba(212, 166, 106, 0.55);
+
+  /* Liquid Glass Custom Tokens */
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(42, 36, 30, 0.66) 0%,
+    rgba(24, 20, 17, 0.54) 55%,
+    rgba(34, 28, 22, 0.62) 100%
+  );
+  --glass-bg-elevated: linear-gradient(
+    145deg,
+    rgba(54, 45, 37, 0.78) 0%,
+    rgba(28, 24, 20, 0.72) 100%
+  );
+  --glass-border: rgba(255, 244, 224, 0.14);
+  --glass-rim-top: rgba(255, 248, 232, 0.28);
+  --glass-rim-bottom: rgba(212, 166, 106, 0.16);
+  --glass-shadow:
+    0 18px 42px -18px rgba(0, 0, 0, 0.72),
+    0 4px 16px -4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 0 var(--glass-rim-top),
+    inset 0 -1px 0 0 var(--glass-rim-bottom);
+  --glass-lens-bg: linear-gradient(
+    160deg,
+    rgba(255, 246, 228, 0.24) 0%,
+    rgba(212, 166, 106, 0.16) 48%,
+    rgba(255, 244, 220, 0.08) 100%
+  );
+  --glass-lens-shadow:
+    0 8px 24px -6px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 246, 228, 0.26),
+    inset 0 1.5px 1px rgba(255, 250, 240, 0.48),
+    inset 0 -2px 4px rgba(176, 128, 68, 0.2);
+
+  --success: #6db88d;
+  --success-soft: rgba(109, 184, 141, 0.14);
+  --error: #df7d74;
+  --error-soft: rgba(223, 125, 116, 0.14);
+  --gold: #d4a66a;
+  --gold-soft: rgba(212, 166, 106, 0.16);
+}
+
+/* ==========================================================================
+   WARM LINEN LIGHT MODE (Giấy Kem Trầm Ấm, Dịu Mắt)
+   ========================================================================== */
+html.light {
+  --background: #efe8de;
+  --foreground: #221c17;
+  --card: rgba(255, 251, 245, 0.66);
+  --card-foreground: #221c17;
+  --popover: rgba(255, 251, 246, 0.94);
+  --popover-foreground: #221c17;
+  --primary: #9c6a34;
+  --primary-foreground: #fdf9f3;
+  --secondary: rgba(58, 42, 26, 0.07);
+  --secondary-foreground: #2f261e;
+  --muted: rgba(58, 42, 26, 0.055);
+  --muted-foreground: #6c5f52;
+  --accent: rgba(156, 106, 52, 0.12);
+  --accent-foreground: #5c3b17;
+  --destructive: #c45349;
+  --border: rgba(74, 56, 38, 0.13);
+  --input: rgba(74, 56, 38, 0.16);
+  --ring: rgba(156, 106, 52, 0.45);
+
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 252, 247, 0.72) 0%,
+    rgba(246, 239, 229, 0.56) 55%,
+    rgba(255, 250, 242, 0.68) 100%
+  );
+  --glass-bg-elevated: linear-gradient(
+    145deg,
+    rgba(255, 253, 249, 0.86) 0%,
+    rgba(246, 238, 227, 0.78) 100%
+  );
+  --glass-border: rgba(92, 70, 48, 0.14);
+  --glass-rim-top: rgba(255, 255, 255, 0.88);
+  --glass-rim-bottom: rgba(156, 106, 52, 0.14);
+  --glass-shadow:
+    0 18px 40px -20px rgba(64, 44, 24, 0.22),
+    0 4px 14px -4px rgba(64, 44, 24, 0.09),
+    inset 0 1px 0 0 var(--glass-rim-top),
+    inset 0 -1px 0 0 var(--glass-rim-bottom);
+  --glass-lens-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(216, 179, 132, 0.26) 52%,
+    rgba(255, 252, 246, 0.52) 100%
+  );
+  --glass-lens-shadow:
+    0 8px 22px -6px rgba(82, 56, 28, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.82),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(156, 106, 52, 0.16);
+
+  --success: #2f7d52;
+  --success-soft: rgba(47, 125, 82, 0.12);
+  --error: #be4c43;
+  --error-soft: rgba(190, 76, 67, 0.11);
+  --gold: #9c6a34;
+  --gold-soft: rgba(156, 106, 52, 0.12);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground min-h-screen overflow-x-hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* ==========================================================================
+   LIQUID GLASS SURFACES & SPECULAR OPTICS (Layered so Tailwind fixed/sticky win)
+   ========================================================================== */
+@layer components {
+  .liquid-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(26px) saturate(175%);
+    -webkit-backdrop-filter: blur(26px) saturate(175%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    position: relative;
+  }
+
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      130deg,
+      rgba(255, 248, 232, 0.11) 0%,
+      rgba(255, 248, 232, 0.02) 32%,
+      transparent 60%,
+      rgba(212, 166, 106, 0.05) 100%
+    );
+  }
+
+  .liquid-glass-elevated {
+    background: var(--glass-bg-elevated);
+    backdrop-filter: blur(34px) saturate(190%);
+    -webkit-backdrop-filter: blur(34px) saturate(190%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .liquid-glass-pill {
+    background: var(--glass-bg-elevated);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 22px 48px -12px rgba(0, 0, 0, 0.58),
+      0 0 0 0.5px rgba(255, 248, 232, 0.18),
+      inset 0 1px 0 rgba(255, 250, 240, 0.34),
+      inset 0 -1px 0 rgba(212, 166, 106, 0.18);
+  }
+
+  html.light .liquid-glass-pill {
+    box-shadow:
+      0 20px 44px -14px rgba(72, 48, 22, 0.24),
+      0 0 0 0.5px rgba(255, 255, 255, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(156, 106, 52, 0.16);
+  }
+
+  .liquid-lens {
+    background: var(--glass-lens-bg);
+    backdrop-filter: blur(14px) brightness(1.16) saturate(195%);
+    -webkit-backdrop-filter: blur(14px) brightness(1.16) saturate(195%);
+    box-shadow: var(--glass-lens-shadow);
+    will-change: transform;
+  }
+}
+
+/* Subtle specular sheen sweep on interactive glass cards */
+.liquid-interactive {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 260ms ease;
+}
+
+.liquid-interactive:hover {
+  border-color: rgba(212, 166, 106, 0.34);
+}
+
+/* Ambient warm background orbs for rich optical glass refraction */
+@keyframes ambientFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes ambientFloatAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-22px, 16px, 0) scale(1.05);
+  }
+}
+
+.ambient-orb-1 {
+  animation: ambientFloatSlow 18s ease-in-out infinite;
+}
+
+.ambient-orb-2 {
+  animation: ambientFloatAlt 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb-1,
+  .ambient-orb-2 {
+    animation: none;
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 166, 106, 0.24);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 166, 106, 0.42);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
